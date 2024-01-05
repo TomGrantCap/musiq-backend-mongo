@@ -1,5 +1,5 @@
 ### Use to build: docker build -t reviewsapp:latest .
-### Use to run: docker run -p9009:9009 reviewsapp:latest
+### Use to run: docker run -p9292:9292 reviewsapp:latest
 
 #Type
 FROM openjdk:21
@@ -18,7 +18,7 @@ RUN mkdir -p /reviewsapp
 WORKDIR /reviewsapp
 
 #Copies app to container in /reviewsapp
-COPY target/reviewsapp.jar /reviewsapp
+COPY reviewsapp/target/reviewsapp.jar /reviewsapp
 
 #Starts app from location when container is run
 ENTRYPOINT ["java","-jar","reviewsapp.jar"]
