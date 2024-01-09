@@ -9,7 +9,7 @@ public class ReviewMapper {
 
         return new ReviewDto
                 (review.getId(),
-                review.getPerformanceName(),
+                review.getPerformanceId(),
                 review.getReviewTitle(),
                 review.getReviewText(),
                 review.getReviewRating());
@@ -19,7 +19,7 @@ public class ReviewMapper {
 
         return new Review
                 (reviewDto.getId(),
-                reviewDto.getPerformanceName(),
+                reviewDto.getPerformanceId(),
                 reviewDto.getTitle(),
                 reviewDto.getReview(),
                 reviewDto.getRating());

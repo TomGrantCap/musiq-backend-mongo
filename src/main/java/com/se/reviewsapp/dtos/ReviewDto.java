@@ -11,38 +11,38 @@ public class ReviewDto {
     //DECLARATIONS AND VALIDATION
 
     @Id
-    @NotNull(message = "ID cannot be null.")
-    private Long id;
+    private String id;
 
-    @NotBlank(message = "DJ name cannot be blank.")
-    private String performanceName;
+    @NotNull(message = "MethodArgumentNotValidException: Performance ID cannot be blank.")
+    private Long performanceId;
 
-    @NotBlank(message = "Review title cannot be blank.")
+    @NotBlank(message = "MethodArgumentNotValidException: Review title cannot be blank.")
     private String title;
 
-    @NotBlank(message = "Review text cannot be blank.")
+    @NotBlank(message = "MethodArgumentNotValidException: Review text cannot be blank.")
     private String review;
 
-    @Min(value = 0, message = "Rating cannot be lower than 0.")
-    @Max(value = 10, message = "Rating cannot be higher than 10.")
-    @NotNull(message = "Score cannot be null")
+    @Min(value = 0, message = "MethodArgumentNotValidException: Rating cannot be lower than 0.")
+    @Max(value = 10, message = "MethodArgumentNotValidException: Rating cannot be higher than 10.")
+    @NotNull(message = "MethodArgumentNotValidException: Rating cannot be null")
     private Long rating;
 
+
     //CONSTRUCTOR
-    public ReviewDto(Long id, String performanceName, String title, String review, Long rating) {
+    public ReviewDto(String id, Long performanceId, String title, String review, Long rating) {
         this.id = id;
-        this.performanceName = performanceName;
+        this.performanceId = performanceId;
         this.title = title;
         this.review = review;
         this.rating = rating;
     }
 
     //GETTERS AND SETTERS
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -50,12 +50,12 @@ public class ReviewDto {
         return title;
     }
 
-    public String getPerformanceName() {
-        return performanceName;
+    public Long getPerformanceId() {
+        return performanceId;
     }
 
-    public void setDjName(String djName) {
-        this.performanceName = djName;
+    public void setPerformanceId(Long performanceId) {
+        this.performanceId = performanceId;
     }
 
     public void setTitle(String title) {
@@ -78,4 +78,6 @@ public class ReviewDto {
         this.rating = rating;
     }
 }
+
+
 

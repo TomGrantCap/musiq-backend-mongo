@@ -1,18 +1,26 @@
 package com.se.reviewsapp.repositories;
 
 import java.util.Collection;
+import java.util.Optional;
+
 import com.se.reviewsapp.entities.Review;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 public interface ReviewRepository extends MongoRepository<Review, Long> {
 
-    Collection<Review> findReviewsByReviewRatingGreaterThan(long rating);
 
-    Collection<Review> findReviewsByReviewRatingLessThan(long rating);
+    Optional<Review> findReviewById(String id);
 
-    Collection<Review> findReviewsByReviewTitleIgnoreCase(String query);
+    void deleteReviewById(String id);
 
-    Collection<Review> findReviewsByPerformanceNameIgnoreCase(String query);
+    void deleteReviewsByPerformanceId(Long id);
 
-    Collection<Review> findReviewsByPerformanceNameIgnoreCaseAndReviewTitleIgnoreCase(String name, String title);
+    Collection<Review> findReviewsByPerformanceId(Long id);
+
+    Collection<Review> findReviewsByReviewRatingGreaterThanEqual(long rating);
+
+    Collection<Review> findReviewsByReviewRatingLessThanEqual(long rating);
+
+    Collection<Review> findReviewsByReviewTitleContainsIgnoreCase(String query);
+
 }

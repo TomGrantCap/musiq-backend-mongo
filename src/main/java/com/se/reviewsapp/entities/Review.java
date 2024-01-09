@@ -8,35 +8,36 @@ public class Review {
 
     //@Id
     @Id
-    private Long id;
-    private String performanceName;
+    private String id;
+    private Long performanceId;
     private String reviewTitle;
     private String reviewText;
     private Long reviewRating;
 
-    public Review(Long id, String performanceName, String reviewTitle, String reviewText, Long reviewRating) {
+
+    public Review(String id, Long performanceId, String reviewTitle, String reviewText, Long reviewRating) {
         this.id = id;
-        this.performanceName = performanceName;
+        this.performanceId = performanceId;
         this.reviewTitle = reviewTitle;
         this.reviewText = reviewText;
         this.reviewRating = reviewRating;
     }
 
     //GETTERS AND SETTERS
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public String getPerformanceName() {
-        return performanceName;
+    public Long getPerformanceId() {
+        return performanceId;
     }
 
-    public void setDjName(String performanceName) {
-        this.performanceName = performanceName;
+    public void setPerformanceId(Long performanceId) {
+        this.performanceId = performanceId;
     }
 
     public String getReviewTitle() {
