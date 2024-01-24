@@ -12,10 +12,10 @@ public class Review {
     private Long performanceId;
     private String reviewTitle;
     private String reviewText;
-    private Long reviewRating;
+    private float reviewRating;
 
 
-    public Review(String id, Long performanceId, String reviewTitle, String reviewText, Long reviewRating) {
+    public Review(String id, Long performanceId, String reviewTitle, String reviewText, float reviewRating) {
         this.id = id;
         this.performanceId = performanceId;
         this.reviewTitle = reviewTitle;
@@ -56,11 +56,11 @@ public class Review {
         this.reviewText = reviewText;
     }
 
-    public Long getReviewRating() {
+    public float getReviewRating() {
         return reviewRating;
     }
 
-    public void setReviewRating(Long reviewRating) {
+    public void setReviewRating(float reviewRating) {
         this.reviewRating = reviewRating;
     }
 }

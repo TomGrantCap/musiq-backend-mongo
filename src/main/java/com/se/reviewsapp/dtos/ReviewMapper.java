@@ -21,7 +21,7 @@ public class ReviewMapper {
                 (reviewDto.getId(),
                 reviewDto.getPerformanceId(),
                 reviewDto.getTitle(),
-                reviewDto.getReview(),
+                reviewDto.getText(),
                 reviewDto.getRating());
     }
 }
