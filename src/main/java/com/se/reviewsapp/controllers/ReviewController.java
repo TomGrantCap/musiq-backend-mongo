@@ -1,6 +1,4 @@
 package com.se.reviewsapp.controllers;
-
-import com.se.reviewsapp.dtos.PerformanceDTO;
 import com.se.reviewsapp.dtos.ReviewDto;
 import com.se.reviewsapp.exceptions.ReviewServiceException;
 import com.se.reviewsapp.services.ReviewService;
@@ -15,6 +13,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.util.Objects;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:4200")
 public class ReviewController {
 
     @Autowired
@@ -44,7 +43,6 @@ public class ReviewController {
     @PostMapping("/reviews/post")
     ReviewDto postReview(@Valid @RequestBody ReviewDto reviewDto) {
         return reviewService.save(reviewDto);
-
     }
 
     //PUT
@@ -56,19 +54,24 @@ public class ReviewController {
     //DELETE BY ID
     @DeleteMapping("/reviews/deletebyid/{id}")
     void deleteReviewById(@PathVariable String id){
+        if (reviewService.existsById(id)){
             reviewService.deleteById(id);
+        }
     }
 
     //DELETE BY PERFORMANCE ID
     @DeleteMapping("/reviews/deletebyperformanceid/{id}")
     void deleteReviewByPerformanceId(@PathVariable Long id){
-        if (reviewService.findByPerformanceId(id).iterator().hasNext()){
-            reviewService.deleteByPerformanceId(id);
-        }
-        else{
-            throw new ReviewServiceException("No reviews of performance ID " + id + " found.");
-        }
 
+            reviewService.deleteByPerformanceId(id);
+    }
+
+    @DeleteMapping("/reviews/deleteall")
+    void deleteAllReviews(){
+        if (reviewService.findAll().iterator().hasNext()){
+            reviewService.deleteAllReviews();
+        }
+        else throw new ReviewServiceException("No reviews found.");
     }
 
     //SEARCH FUNCTIONS
@@ -110,15 +113,36 @@ public class ReviewController {
 
     }
 
-    //GET BY REVIEW TITLE CONTAINS
+    //GET BY TITLE AND/OR TEXT CONTAINS
     @GetMapping("/reviews/search")
-    Iterable<ReviewDto> getByQuery (@RequestParam(value = "title", required = false) String title) {
+    Iterable<ReviewDto> getByQuery (@RequestParam(value = "title", required = false) String title,
+                                    @RequestParam(value = "text", required = false) String text) {
 
-            Iterable<ReviewDto> reviews = reviewService.findByTitle(title);
-            if(reviews.iterator().hasNext()){
+        if (title != null && text != null){
+            Iterable<ReviewDto> reviews = reviewService.findByTitleAndText(title, text);
+            if (reviews.iterator().hasNext()){
                 return reviews;
-            } else throw new ReviewServiceException("No reviews found with this title.");
+            }
+            else throw new ReviewServiceException("No reviews found with this title and text.");
+        }
 
+        else if (title != null){
+            Iterable<ReviewDto> reviews = reviewService.findByTitle(title);
+            if (reviews.iterator().hasNext()){
+                return reviews;
+            }
+            else throw new ReviewServiceException("No reviews found with this title.");
+        }
+
+        else if (text != null){
+            Iterable<ReviewDto> reviews = reviewService.findByTitle(text);
+            if (reviews.iterator().hasNext()){
+                return reviews;
+            }
+            else throw new ReviewServiceException("No reviews found with this text.");
+        }
+
+        else throw new ReviewServiceException("No reviews found.");
     }
 
     @ExceptionHandler(ReviewServiceException.class)

@@ -31,16 +31,19 @@ public class ReviewService {
     //SAVE
     public ReviewDto save(ReviewDto reviewDto){
 
+        if (reviewDto.getPerformanceId() != 0){
+            PerformanceDTO performanceDTO = webClient.get()
+                    .uri("/performances/getbyid/" + reviewDto.getPerformanceId())
+                    .retrieve()
+                    .onStatus(HttpStatusCode::is4xxClientError, clientResponse -> {
+                        throw new ReviewServiceException("Error: no performance found with ID "
+                                + reviewDto.getPerformanceId());
+                    })
+                    .bodyToMono(PerformanceDTO.class)
+                    .block();
 
-        webClient.get()
-                .uri("/performances/getbyid/" + reviewDto.getPerformanceId())
-                .retrieve()
-                .onStatus(HttpStatusCode::is4xxClientError, clientResponse -> {
-                    throw new ReviewServiceException("Error: no performance found with ID "
-                            + reviewDto.getPerformanceId());
-                })
-                .bodyToMono(PerformanceDTO.class)
-                .block();
+            System.out.println("Performance retrieved with ID " + performanceDTO.getId() + " and name " + performanceDTO.getName());
+        }
 
         return reviewMapper.mapToDto(reviewRepository.save(reviewMapper.mapFromDto(reviewDto)));
     }
@@ -53,10 +56,15 @@ public class ReviewService {
         else throw new ReviewServiceException("No review with ID "+ " found.");
     }
 
-    public void deleteByPerformanceId(Long id){
-        if (reviewRepository.findReviewsByPerformanceId(id).iterator().hasNext())
-        reviewRepository.deleteReviewsByPerformanceId(id);
+    //DELETE ALL
+    public void deleteAllReviews(){
+        reviewRepository.deleteAll();
     }
+
+    //DELETE BY REVIEW'S PERFORMANCE ID
+    public void deleteByPerformanceId(Long id){
+            reviewRepository.deleteReviewsByPerformanceId(id);
+        }
 
     //FIND ALL
     public Iterable<ReviewDto> findAll(){
@@ -104,6 +112,32 @@ public class ReviewService {
                 .stream()
                 .map(reviewMapper::mapToDto)
                 .collect(Collectors.toList());
+    }
+
+    //FIND BY TEXT
+    public Iterable<ReviewDto> findByText(String text){
+        return reviewRepository.findReviewsByReviewTextContainsIgnoreCase(text)
+                .stream()
+                .map(reviewMapper::mapToDto)
+                .collect(Collectors.toList());
+    }
+
+    //FIND BY TITLE AND TEXT
+    public Iterable<ReviewDto> findByTitleAndText(String title, String text){
+        return reviewRepository.findReviewsByReviewTitleContainsIgnoreCaseAndReviewTextContainsIgnoreCase(title, text)
+                .stream()
+                .map(reviewMapper::mapToDto)
+                .collect(Collectors.toList());
+    }
+
+    //CHECK IF EXISTS BY ID
+    public boolean existsById(String id){
+        return reviewRepository.existsById(id);
+    }
+
+    //CHECK IF EXISTS BY PERFORMANCE ID
+    public boolean existsByPerformanceId(Long id){
+        return reviewRepository.existsByPerformanceId(id);
     }
 
 

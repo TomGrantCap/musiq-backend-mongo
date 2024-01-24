@@ -20,20 +20,20 @@ public class ReviewDto {
     private String title;
 
     @NotBlank(message = "MethodArgumentNotValidException: Review text cannot be blank.")
-    private String review;
+    private String text;
 
     @Min(value = 0, message = "MethodArgumentNotValidException: Rating cannot be lower than 0.")
-    @Max(value = 10, message = "MethodArgumentNotValidException: Rating cannot be higher than 10.")
+    @Max(value = 5, message = "MethodArgumentNotValidException: Rating cannot be higher than 5.")
     @NotNull(message = "MethodArgumentNotValidException: Rating cannot be null")
-    private Long rating;
+    private float rating;
 
 
     //CONSTRUCTOR
-    public ReviewDto(String id, Long performanceId, String title, String review, Long rating) {
+    public ReviewDto(String id, Long performanceId, String title, String text, float rating) {
         this.id = id;
         this.performanceId = performanceId;
         this.title = title;
-        this.review = review;
+        this.text = text;
         this.rating = rating;
     }
 
@@ -62,19 +62,19 @@ public class ReviewDto {
         this.title = title;
     }
 
-    public String getReview() {
-        return review;
+    public String getText() {
+        return text;
     }
 
-    public void setReview(String reviewText) {
-        this.review = reviewText;
+    public void setText(String text) {
+        this.text = text;
     }
 
-    public Long getRating() {
+    public float getRating() {
         return rating;
     }
 
-    public void setRating(Long rating) {
+    public void setRating(float rating) {
         this.rating = rating;
     }
 }
