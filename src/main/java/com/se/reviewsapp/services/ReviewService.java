@@ -1,38 +1,34 @@
 package com.se.reviewsapp.services;
 
+import com.se.reviewsapp.config.Config;
 import com.se.reviewsapp.dtos.PerformanceDTO;
 import com.se.reviewsapp.dtos.ReviewDto;
 import com.se.reviewsapp.dtos.ReviewMapper;
 
 import com.se.reviewsapp.exceptions.ReviewServiceException;
 import com.se.reviewsapp.repositories.ReviewRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
-
-
-import java.util.stream.Collectors;
 
 @Service
 public class ReviewService {
 
-    @Autowired
-    WebClient webClient;
+    final Config config;
     final ReviewRepository reviewRepository;
     final ReviewMapper reviewMapper;
 
     //CONSTRUCTOR
-    public ReviewService(ReviewRepository reviewRepository, ReviewMapper reviewMapper) {
+    public ReviewService(ReviewRepository reviewRepository, ReviewMapper reviewMapper, Config config) {
         this.reviewRepository = reviewRepository;
         this.reviewMapper = reviewMapper;
+        this.config = config;
     }
 
     //SAVE
     public ReviewDto save(ReviewDto reviewDto){
 
         if (reviewDto.getPerformanceId() != 0){
-            PerformanceDTO performanceDTO = webClient.get()
+            config.webClient().get()
                     .uri("/performances/getbyid/" + reviewDto.getPerformanceId())
                     .retrieve()
                     .onStatus(HttpStatusCode::is4xxClientError, clientResponse -> {
@@ -42,7 +38,6 @@ public class ReviewService {
                     .bodyToMono(PerformanceDTO.class)
                     .block();
 
-            System.out.println("Performance retrieved with ID " + performanceDTO.getId() + " and name " + performanceDTO.getName());
         }
 
         return reviewMapper.mapToDto(reviewRepository.save(reviewMapper.mapFromDto(reviewDto)));
@@ -71,7 +66,7 @@ public class ReviewService {
         return reviewRepository.findAll()
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY ID
@@ -87,7 +82,7 @@ public class ReviewService {
         return reviewRepository.findReviewsByPerformanceId(id)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY RATING HIGHER THAN
@@ -95,7 +90,7 @@ public class ReviewService {
         return reviewRepository.findReviewsByReviewRatingGreaterThanEqual(rating)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY RATING LESS THAN
@@ -103,7 +98,7 @@ public class ReviewService {
         return reviewRepository.findReviewsByReviewRatingLessThanEqual(rating)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY TITLE
@@ -111,7 +106,7 @@ public class ReviewService {
         return reviewRepository.findReviewsByReviewTitleContainsIgnoreCase(title)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY TEXT
@@ -119,7 +114,7 @@ public class ReviewService {
         return reviewRepository.findReviewsByReviewTextContainsIgnoreCase(text)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //FIND BY TITLE AND TEXT
@@ -127,20 +122,13 @@ public class ReviewService {
         return reviewRepository.findReviewsByReviewTitleContainsIgnoreCaseAndReviewTextContainsIgnoreCase(title, text)
                 .stream()
                 .map(reviewMapper::mapToDto)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     //CHECK IF EXISTS BY ID
     public boolean existsById(String id){
         return reviewRepository.existsById(id);
     }
-
-    //CHECK IF EXISTS BY PERFORMANCE ID
-    public boolean existsByPerformanceId(Long id){
-        return reviewRepository.existsByPerformanceId(id);
-    }
-
-
 
 }
 

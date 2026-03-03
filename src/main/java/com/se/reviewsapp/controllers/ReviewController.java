@@ -3,21 +3,16 @@ import com.se.reviewsapp.dtos.ReviewDto;
 import com.se.reviewsapp.exceptions.ReviewServiceException;
 import com.se.reviewsapp.services.ReviewService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.Objects;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
 public class ReviewController {
-
-    @Autowired
-    WebClient.Builder webClientBuilder;
     final ReviewService reviewService;
 
     public ReviewController(ReviewService reviewService) {
@@ -147,11 +142,11 @@ public class ReviewController {
 
     @ExceptionHandler(ReviewServiceException.class)
     ResponseEntity<String> exceptionHandler(ReviewServiceException exception){
-        return new ResponseEntity(exception.getMessage(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(exception.getMessage(), HttpStatus.BAD_REQUEST);
     }
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<String> notValidExceptionHandler(MethodArgumentNotValidException exception){
-        return new ResponseEntity<String>(Objects.requireNonNull(exception.getFieldError()).getDefaultMessage(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(Objects.requireNonNull(exception.getFieldError()).getDefaultMessage(), HttpStatus.BAD_REQUEST);
     }
 
 }

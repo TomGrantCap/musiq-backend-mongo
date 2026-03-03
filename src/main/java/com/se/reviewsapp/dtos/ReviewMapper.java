@@ -1,7 +1,6 @@
 package com.se.reviewsapp.dtos;
 import com.se.reviewsapp.entities.Review;
 import org.springframework.stereotype.Service;
-import java.util.stream.Collectors;
 
 @Service
 public class ReviewMapper {
